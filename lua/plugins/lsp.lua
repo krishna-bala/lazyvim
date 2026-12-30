@@ -1,6 +1,9 @@
 return {
   "neovim/nvim-lspconfig",
   opts = function(_, opts)
+    -- Inlay hints start off in every buffer; <leader>uh toggles them per buffer.
+    opts.inlay_hints.enabled = false
+
     opts.servers = vim.tbl_deep_extend("force", opts.servers, {
       -- Apply goto definition override to all LSP servers
       ["*"] = {
